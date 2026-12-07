@@ -1,0 +1,15 @@
+USE doacoes_alimentos;
+
+INSERT INTO PEDIDO (ID_PEDIDO, DATA_SOLICITADA, STATUS_PEDIDO, ID_INSTITUICAO) VALUES
+(1,  '2026-11-01', 'ATENDIDO',  1),
+(2,  '2026-11-05', 'ATENDIDO',  4),
+(3,  '2026-11-15', 'ABERTO',    2),
+(4,  '2026-11-20', 'ABERTO',    5),
+(5,  '2026-11-24', 'CANCELADO', 6),
+(6,  '2026-11-27', 'ABERTO',    7),
+(7,  '2026-12-01', 'ABERTO',    3),
+(8,  '2026-12-02', 'ABERTO',    9),
+(9,  '2026-12-03', 'ATENDIDO',  8),
+(10, '2026-12-04', 'ABERTO',    10),
+(11, '2026-12-05', 'ABERTO',    1),
+(12, '2026-12-05', 'ABERTO',    3);
