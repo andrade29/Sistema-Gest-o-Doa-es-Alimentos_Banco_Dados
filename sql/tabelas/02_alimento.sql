@@ -1,13 +1,5 @@
--- =====================================================================
--- Sistema de Gestão de Doações de Alimentos - ICT/UNIFESP
--- SGBD: MariaDB | 02_alimento.sql - cria a tabela ALIMENTO
--- =====================================================================
-
 USE doacoes_alimentos;
 
--- ---------------------------------------------------------------------
--- ALIMENTO: tipo de alimento (catálogo)
--- ---------------------------------------------------------------------
 CREATE TABLE ALIMENTO (
     ID_ALIMENTO INT          NOT NULL AUTO_INCREMENT,
     NOME        VARCHAR(80)  NOT NULL,
