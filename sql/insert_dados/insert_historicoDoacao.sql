@@ -1,0 +1,33 @@
+USE doacoes_alimentos;
+
+-- Toda doação passa por CONFIRMACAO e RESERVA; depois termina em RETIRADA ou CANCELAMENTO
+INSERT INTO HISTORICO_DOACAO (ID_HISTORICO, DATA_HORA, ETAPA, OBSERVACAO, ID_DOACAO) VALUES
+(1,  '2026-11-04 09:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 1),
+(2,  '2026-11-04 09:05:00', 'RESERVA',      'Quantidade reservada para a instituição',       1),
+(3,  '2026-11-06 14:30:00', 'RETIRADA',     'Retirada integral pela instituição',            1),
+(4,  '2026-11-11 10:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 2),
+(5,  '2026-11-11 10:10:00', 'RESERVA',      'Quantidade reservada para a instituição',       2),
+(6,  '2026-11-14 16:00:00', 'RETIRADA',     'Retirada integral pela instituição',            2),
+(7,  '2026-12-01 08:30:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 3),
+(8,  '2026-12-01 08:35:00', 'RESERVA',      'Quantidade reservada para a instituição',       3),
+(9,  '2026-11-23 11:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 4),
+(10, '2026-11-23 11:15:00', 'RESERVA',      'Quantidade reservada para a instituição',       4),
+(11, '2026-11-26 09:20:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 5),
+(12, '2026-11-26 09:25:00', 'RESERVA',      'Quantidade reservada para a instituição',       5),
+(13, '2026-11-27 17:00:00', 'CANCELAMENTO', 'Oferta cancelada pelo doador',                  5),
+(14, '2026-12-03 13:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 6),
+(15, '2026-12-03 13:05:00', 'RESERVA',      'Quantidade reservada para a instituição',       6),
+(16, '2026-12-05 15:40:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 7),
+(17, '2026-12-05 15:45:00', 'RESERVA',      'Quantidade reservada para a instituição',       7),
+(18, '2026-11-29 10:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 8),
+(19, '2026-11-29 10:05:00', 'RESERVA',      'Quantidade reservada para a instituição',       8),
+(20, '2026-12-04 08:00:00', 'CANCELAMENTO', 'Prazo expirado sem retirada; oferta liberada',  8),
+(21, '2026-12-02 14:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 9),
+(22, '2026-12-02 14:10:00', 'RESERVA',      'Quantidade reservada para a instituição',       9),
+(23, '2026-12-06 08:00:00', 'CANCELAMENTO', 'Prazo expirado sem retirada; oferta liberada',  9),
+(24, '2026-11-10 09:00:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 10),
+(25, '2026-11-10 09:05:00', 'RESERVA',      'Quantidade reservada para a instituição',       10),
+(26, '2026-11-10 18:00:00', 'CANCELAMENTO', 'Instituição sem transporte para a retirada',    10),
+(27, '2026-12-04 10:30:00', 'CONFIRMACAO',  'Doação confirmada pelo doador',                 11),
+(28, '2026-12-04 10:35:00', 'RESERVA',      'Quantidade reservada para a instituição',       11),
+(29, '2026-12-05 11:00:00', 'RETIRADA',     'Retirada integral pela instituição',            11);
