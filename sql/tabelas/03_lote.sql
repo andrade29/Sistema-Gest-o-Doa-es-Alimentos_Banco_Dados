@@ -1,17 +1,9 @@
--- =====================================================================
--- Sistema de Gestão de Doações de Alimentos - ICT/UNIFESP
--- SGBD: MariaDB | 03_lote.sql - cria a tabela LOTE
--- =====================================================================
-
 USE doacoes_alimentos;
 
--- ---------------------------------------------------------------------
--- LOTE: cada lote é de um alimento, com quantidade e validade próprias
--- ---------------------------------------------------------------------
 CREATE TABLE LOTE (
     ID_LOTE         INT           NOT NULL AUTO_INCREMENT,
     QTD_TOTAL       DECIMAL(10,2) NOT NULL,
-    DATA_FABRICACAO DATE,                       -- quando aplicável
+    DATA_FABRICACAO DATE,                      
     DATA_VALIDADE   DATE          NOT NULL,
     APTO_CONSUMO    BOOLEAN       NOT NULL DEFAULT TRUE,
     ID_ALIMENTO     INT           NOT NULL,
