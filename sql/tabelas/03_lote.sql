@@ -1,22 +1,12 @@
--- =====================================================================
--- Sistema de Gestão de Doações de Alimentos - ICT/UNIFESP
--- SGBD: MariaDB | 03_lote.sql - cria a tabela LOTE
--- =====================================================================
-
-USE doacoes_alimentos;
-
--- ---------------------------------------------------------------------
--- LOTE: cada lote é de um alimento, com quantidade e validade próprias
--- ---------------------------------------------------------------------
-CREATE TABLE LOTE (
-    ID_LOTE         INT           NOT NULL AUTO_INCREMENT,
-    QTD_TOTAL       DECIMAL(10,2) NOT NULL,
-    DATA_FABRICACAO DATE,                       -- quando aplicável
-    DATA_VALIDADE   DATE          NOT NULL,
-    APTO_CONSUMO    BOOLEAN       NOT NULL DEFAULT TRUE,
-    ID_ALIMENTO     INT           NOT NULL,
-    CONSTRAINT PK_LOTE          PRIMARY KEY (ID_LOTE),
-    CONSTRAINT FK_LOTE_ALIMENTO FOREIGN KEY (ID_ALIMENTO) REFERENCES ALIMENTO (ID_ALIMENTO),
-    CONSTRAINT CK_LOTE_QTD      CHECK (QTD_TOTAL > 0),
-    CONSTRAINT CK_LOTE_DATAS    CHECK (DATA_FABRICACAO IS NULL OR DATA_FABRICACAO <= DATA_VALIDADE)
+CREATE TABLE ITEM_OFERTA (
+    ID_ITEM_OFERTA INT           NOT NULL AUTO_INCREMENT,
+    QTD_OFERTADA   DECIMAL(10,2) NOT NULL,
+    ID_OFERTA      INT           NOT NULL,
+    ID_LOTE        INT           NOT NULL,
+    CONSTRAINT PK_ITEM_OFERTA        PRIMARY KEY (ID_ITEM_OFERTA),
+    CONSTRAINT FK_ITEM_OFERTA_OFERTA FOREIGN KEY (ID_OFERTA) REFERENCES OFERTA (ID_OFERTA) ON DELETE CASCADE,
+    CONSTRAINT FK_ITEM_OFERTA_LOTE   FOREIGN KEY (ID_LOTE)   REFERENCES LOTE (ID_LOTE),
+    CONSTRAINT UQ_ITEM_OFERTA        UNIQUE (ID_OFERTA, ID_LOTE),
+    CONSTRAINT CK_ITEM_OFERTA_QTD    CHECK (QTD_OFERTADA > 0)
+    
 );
